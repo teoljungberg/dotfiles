@@ -1,4 +1,5 @@
 .DS_Store
+.projections.json
 
 /log/*.log
 
