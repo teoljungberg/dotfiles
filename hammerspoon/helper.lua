@@ -188,7 +188,7 @@ end
 -- `osascript -e 'id of app "NAME OF APP"'`
 --
 M.applicationShortcutToBundleMapping = {
-  [0] = "com.mitchellh.ghostty",
+  [0] = "com.superlogical.rex",
   [1] = "org.mozilla.firefox",
   [2] = "com.apple.mail",
   [3] = "com.tinyspeck.slackmacgap",
