@@ -259,7 +259,7 @@ set_prompt() {
   local reset_color=$'\e[0m'
   # where are we?
   local is_remote=
-  [ -n "$SSH_TTY$REX_SESSION" ] && is_remote=1
+  [ -n "$SSH_TTY$REX_BLOCK" ] && is_remote=1
 
   PS1="%{${prompt_start}%}"            # Start with the prompt start sequence (OSC-133)
   PS1+="%{${reverse_color}%}"          # Set reverse color
@@ -284,7 +284,7 @@ bell() {
 }
 
 set_title() {
-  if [ -n "$SSH_TTY$REX_SESSION" ]; then
+  if [ -n "$SSH_TTY$REX_BLOCK" ]; then
     print -Pn "\e]2;%n@%m:$(prompt_directory)"
   else
     print -Pn "\e]2;%n:$(prompt_directory)"
@@ -313,7 +313,7 @@ preexec() {
 }
 
 update_rex_session_title() {
-  [ -n "$REX_SESSION" ] || return
+  [ -n "$REX_BLOCK" ] || return
 
   local dir title
   dir=$(print -P '%~')
@@ -323,7 +323,7 @@ update_rex_session_title() {
   # Truncate like tmux's #{=/-20/...:session_name}
   (( $#dir > 20 )) && dir="...${dir[-17,-1]}"
   title="$(print -P '%n@%m'):$dir"
-  rex session rename "$REX_SESSION" "$title" >/dev/null 2>&1 &!
+  rex session rename "$title" >/dev/null 2>&1 &!
 }
 
 precmd() {
