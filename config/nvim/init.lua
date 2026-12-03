@@ -222,12 +222,23 @@ vim.api.nvim_create_autocmd("LspAttach", {
   end,
 })
 
-local local_init = vim.fn.expand("~/.config/nvim/init.local.lua")
-if vim.fn.filereadable(local_init) == 1 then
-  dofile(local_init)
+-- A broken local file reports itself instead of aborting startup.
+local function source_local(path)
+  if vim.fn.filereadable(path) == 0 then
+    return
+  end
+
+  local chunk, load_error = loadfile(path)
+  if not chunk then
+    vim.notify(path .. ": " .. load_error, vim.log.levels.ERROR)
+    return
+  end
+
+  local ok, run_error = pcall(chunk)
+  if not ok then
+    vim.notify(path .. ": " .. run_error, vim.log.levels.ERROR)
+  end
 end
 
-local git_safe_init = ".git/safe/../../init.local.lua"
-if vim.fn.filereadable(git_safe_init) == 1 then
-  dofile(git_safe_init)
-end
+source_local(vim.fn.expand("~/.config/nvim/init.local.lua"))
+source_local(".git/safe/../../init.local.lua")

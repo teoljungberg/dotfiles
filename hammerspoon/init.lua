@@ -64,13 +64,16 @@ ipc.cliColors({ error = "", initial = "", output = "", input = "" })
 
 helper.setupMouseFollowsFocus()
 
-local function file_exists(name)
-  local file = io.open(name, "r")
-  if file then io.close(file) end
-  return file ~= nil
-end
-
 local local_init = (os.getenv("HOME") or "~") .. "/.hammerspoon/init.local.lua"
-if file_exists(local_init) then
-  dofile(local_init)
+
+if hs.fs.attributes(local_init) then
+  local chunk, load_error = loadfile(local_init)
+  if chunk then
+    local ok, run_error = pcall(chunk)
+    if not ok then
+      print("init.local.lua: " .. run_error)
+    end
+  else
+    print("init.local.lua: " .. load_error)
+  end
 end
