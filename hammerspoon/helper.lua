@@ -161,6 +161,21 @@ M.moveWindowToEastDisplay = displayMove(1, 0)
 M.moveWindowToNorthDisplay = displayMove(0, 1)
 M.moveWindowToSouthDisplay = displayMove(0, -1)
 
+-- `hs.application.get` asks LaunchServices about a bundle ID that is not
+-- running, which costs about 40 ms, and a shortcut resolves on every keypress.
+-- One snapshot of the running apps costs about 1 ms and answers every
+-- candidate, so the keypress never waits on LaunchServices.
+local function runningBundleIDs()
+  local running = {}
+  for _, app in ipairs(hs.application.runningApplications()) do
+    local bundleID = app:bundleID()
+    if bundleID then
+      running[bundleID] = true
+    end
+  end
+  return running
+end
+
 -- A shortcut maps to a bundle ID or to a list of them, primary first. A
 -- running secondary wins; when none of them runs, the primary is launched.
 local function resolveBundleID(bundleIDs)
@@ -169,8 +184,9 @@ local function resolveBundleID(bundleIDs)
   end
 
   local primary = bundleIDs[1]
+  local running = runningBundleIDs()
   for _, bundleID in ipairs(bundleIDs) do
-    if bundleID ~= primary and hs.application.get(bundleID) then
+    if bundleID ~= primary and running[bundleID] then
       return bundleID
     end
   end
