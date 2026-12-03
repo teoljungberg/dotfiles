@@ -31,12 +31,12 @@ hs.hotkey.bind(
 )
 hs.hotkey.bind({ "cmd", "shift", "ctrl" }, "c", helper.centralizeWindow)
 
-for key, bundleID in pairs(helper.applicationShortcutToBundleMapping) do
-  if bundleID then
+for key, bundleIDs in pairs(helper.applicationShortcutToBundleMapping) do
+  if bundleIDs then
     hs.hotkey.bind(
       { "shift", "ctrl" },
       tostring(key),
-      helper.toggleApplication(bundleID)
+      helper.toggleApplication(bundleIDs)
     )
   end
 end

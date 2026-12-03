@@ -169,8 +169,26 @@ function M.moveWindowToSouthDisplay()
   mouseFollowsFocus.focusWindow()
 end
 
-function M.toggleApplication(bundleID)
+-- A shortcut maps to a bundle ID or to a list of them, primary first. A
+-- running secondary wins; when none of them runs, the primary is launched.
+local function resolveBundleID(bundleIDs)
+  if type(bundleIDs) == "string" then
+    return bundleIDs
+  end
+
+  local primary = bundleIDs[1]
+  for _, bundleID in ipairs(bundleIDs) do
+    if bundleID ~= primary and hs.application.get(bundleID) then
+      return bundleID
+    end
+  end
+
+  return primary
+end
+
+function M.toggleApplication(bundleIDs)
   return function()
+    local bundleID = resolveBundleID(bundleIDs)
     local front = hs.application.frontmostApplication()
     if front and front:bundleID() == bundleID then
       local unsuppress = mouseFollowsFocus.suppress()
@@ -183,16 +201,19 @@ function M.toggleApplication(bundleID)
   end
 end
 
+-- A value is either a bundle ID or a list of them, primary first; see
+-- `resolveBundleID` for how a running secondary takes precedence.
+--
 -- The bundle ID is fetched with the following AppleScript:
 --
 -- `osascript -e 'id of app "NAME OF APP"'`
 --
 M.applicationShortcutToBundleMapping = {
-  [0] = "com.superlogical.rex",
+  [0] = { "com.superlogical.rex", "com.mitchellh.ghostty" },
   [1] = "org.mozilla.firefox",
   [2] = "com.apple.mail",
   [3] = "com.tinyspeck.slackmacgap",
-  [4] = "com.spotify.client",
+  [4] = { "com.spotify.client", "rocks.spotifast.Spotifast" },
   [5] = false,
   [6] = false,
   [7] = false,
