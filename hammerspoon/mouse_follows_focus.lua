@@ -4,13 +4,15 @@
 -- Differences from upstream:
 --   - `obj` style flattened to module style.
 --   - `suppress()` and `focusWindow()` added to coordinate with caller-driven
---     focus changes (see commit a4e2ccf5).
+--     focus changes (see commit a4e2ccf5); `suppress()` also ends on its own
+--     timer so a caller cannot strand a token.
 --   - Defensive zero-sized frame guard inside `updateMouse`; native-tabbed apps
 --     briefly report unsized windows during tab spawn.
 
 local M = {}
 
 local FOCUS_DELAY = 0.05
+local SUPPRESS_DURATION = 0.15
 local suppressCount = 0
 local windowFilter = nil
 local focusTimer = nil
@@ -59,16 +61,23 @@ function M.setup()
   windowFilter:subscribe({ hs.window.filter.windowFocused }, M.updateMouse)
 end
 
-function M.suppress()
+-- Suppression ends on its own timer unless the caller releases early, so a
+-- caller that dies between taking a token and releasing it cannot leave the
+-- count stuck and the mouse following dead until a reload.
+function M.suppress(duration)
   local active = true
   suppressCount = suppressCount + 1
 
-  return function()
+  local function release()
     if active then
       active = false
       suppressCount = suppressCount - 1
     end
   end
+
+  hs.timer.doAfter(duration or SUPPRESS_DURATION, release)
+
+  return release
 end
 
 function M.focusWindow()

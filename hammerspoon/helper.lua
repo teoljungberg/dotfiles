@@ -183,9 +183,10 @@ function M.toggleApplication(bundleIDs)
     local bundleID = resolveBundleID(bundleIDs)
     local front = hs.application.frontmostApplication()
     if front and front:bundleID() == bundleID then
-      local unsuppress = mouseFollowsFocus.suppress()
+      -- suppress() schedules its own release, so a failed hide cannot
+      -- strand the token and leave mouse following dead until a reload.
+      mouseFollowsFocus.suppress()
       front:hide()
-      hs.timer.doAfter(0.15, unsuppress)
     else
       hs.application.launchOrFocusByBundleID(bundleID)
       mouseFollowsFocus.focusWindow()
