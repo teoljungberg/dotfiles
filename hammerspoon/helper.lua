@@ -201,27 +201,4 @@ function M.toggleApplication(bundleIDs)
   end
 end
 
--- A value is either a bundle ID or a list of them, primary first; see
--- `resolveBundleID` for how a running secondary takes precedence.
---
--- The bundle ID is fetched with the following AppleScript:
---
--- `osascript -e 'id of app "NAME OF APP"'`
---
-M.applicationShortcutToBundleMapping = {
-  [0] = { "com.superlogical.rex", "com.mitchellh.ghostty" },
-  [1] = "org.mozilla.firefox",
-  [2] = "com.apple.mail",
-  [3] = "com.tinyspeck.slackmacgap",
-  [4] = { "com.spotify.client", "rocks.spotifast.Spotifast" },
-  [5] = false,
-  [6] = false,
-  [7] = false,
-  [8] = false,
-  [9] = "com.google.Chrome",
-  ["c"] = "com.anthropic.claudefordesktop",
-  ["m"] = "org.vim.MacVim",
-  ["n"] = "com.apple.Notes",
-}
-
 return M
