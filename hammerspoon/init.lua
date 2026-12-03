@@ -46,7 +46,6 @@ local applicationShortcutToBundleMapping = {
   [7] = false,
   [8] = false,
   [9] = "com.google.Chrome",
-  ["c"] = "com.anthropic.claudefordesktop",
   ["m"] = "org.vim.MacVim",
   ["n"] = "com.apple.Notes",
 }
