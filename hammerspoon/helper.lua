@@ -129,45 +129,37 @@ function M.reloadConfig()
   hs.reload()
 end
 
-function M.moveWindowToWestDisplay()
-  local window = hs.window.focusedWindow()
-  if not window then
-    return
-  end
-  window:moveOneScreenWest()
-  window:focus()
-  mouseFollowsFocus.focusWindow()
+-- The screens sit on a plane, so each display move is a unit offset from the
+-- current screen: -1 west, 1 east, -1 south, 1 north. The offsets are our own
+-- convention, positive up, not the screen coordinates `hs` uses, where y grows
+-- downward. Hammerspoon only exposes the four moves by name.
+local directionNames = {
+  x = { [-1] = "West", [1] = "East" },
+  y = { [-1] = "South", [1] = "North" },
+}
+
+local function directionName(dx, dy)
+  return directionNames.x[dx] or directionNames.y[dy]
 end
 
-function M.moveWindowToEastDisplay()
-  local window = hs.window.focusedWindow()
-  if not window then
-    return
+local function displayMove(dx, dy)
+  local method = "moveOneScreen" .. directionName(dx, dy)
+
+  return function()
+    local window = hs.window.focusedWindow()
+    if not window then
+      return
+    end
+    window[method]()
+    window:focus()
+    mouseFollowsFocus.focusWindow()
   end
-  window:moveOneScreenEast()
-  window:focus()
-  mouseFollowsFocus.focusWindow()
 end
 
-function M.moveWindowToNorthDisplay()
-  local window = hs.window.focusedWindow()
-  if not window then
-    return
-  end
-  window:moveOneScreenNorth()
-  window:focus()
-  mouseFollowsFocus.focusWindow()
-end
-
-function M.moveWindowToSouthDisplay()
-  local window = hs.window.focusedWindow()
-  if not window then
-    return
-  end
-  window:moveOneScreenSouth()
-  window:focus()
-  mouseFollowsFocus.focusWindow()
-end
+M.moveWindowToWestDisplay = displayMove(-1, 0)
+M.moveWindowToEastDisplay = displayMove(1, 0)
+M.moveWindowToNorthDisplay = displayMove(0, 1)
+M.moveWindowToSouthDisplay = displayMove(0, -1)
 
 -- A shortcut maps to a bundle ID or to a list of them, primary first. A
 -- running secondary wins; when none of them runs, the primary is launched.
