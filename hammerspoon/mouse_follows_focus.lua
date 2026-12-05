@@ -1,13 +1,5 @@
 -- Adapted from MouseFollowsFocus.spoon by Jason Felice (MIT).
 -- https://github.com/Hammerspoon/Spoons/tree/master/Source/MouseFollowsFocus.spoon
---
--- Differences from upstream:
---   - `obj` style flattened to module style.
---   - `suppress()` and `focusWindow()` added to coordinate with caller-driven
---     focus changes (see commit a4e2ccf5); `suppress()` also ends on its own
---     timer so a caller cannot strand a token.
---   - Defensive zero-sized frame guard inside `updateMouse`; native-tabbed apps
---     briefly report unsized windows during tab spawn.
 
 local M = {}
 
@@ -20,6 +12,7 @@ local focusTimer = nil
 local function moveMouseToWindow(window)
   local currentPos = hs.geometry(hs.mouse.absolutePosition())
   local frame = window:frame()
+  -- Native-tabbed apps briefly report unsized windows during tab spawn.
   if not frame or frame.w == 0 or frame.h == 0 then
     return
   end
