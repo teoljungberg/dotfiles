@@ -251,7 +251,7 @@ set_prompt() {
   local reverse_color=$'\e[7m'
   local reset_color=$'\e[0m'
   local is_remote=
-  [ -n "$SSH_TTY$REX_BLOCK" ] && is_remote=1
+  [ -n "$SSH_CONNECTION$SSH_TTY$REX_BLOCK" ] && is_remote=1
 
   PS1="%{${prompt_start}%}"
   PS1+="%{${reverse_color}%}"
@@ -276,7 +276,7 @@ bell() {
 }
 
 set_title() {
-  if [ -n "$SSH_TTY$REX_BLOCK" ]; then
+  if [ -n "$SSH_CONNECTION$SSH_TTY$REX_BLOCK" ]; then
     print -Pn "\e]2;%n@%m:$(prompt_directory)"
   else
     print -Pn "\e]2;%n:$(prompt_directory)"

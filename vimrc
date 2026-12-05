@@ -31,7 +31,7 @@ setglobal viminfo=!,'20,<50,s10,h
 setglobal wildmenu
 setglobal wildmode=full
 
-let s:user_and_hostname_if_ssh = exists('$SSH_TTY') ? system('logname') . '@' . hostname() . ':' : ''
+let s:user_and_hostname_if_ssh = !empty($SSH_CONNECTION . $SSH_TTY) ? $USER . '@' . hostname() . ':' : ''
 let &g:titlestring = s:user_and_hostname_if_ssh . '%{v:progname} %{fnamemodify(getcwd(), ":~")}'
 
 if has('gui_macvim')
