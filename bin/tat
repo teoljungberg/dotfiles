@@ -1,7 +1,4 @@
 #!/bin/sh
-#
-# fuzzy-finds to attach-or-create a session in a project directory
-#
 
 set -e
 [ -n "$DEBUG" ] && set -ex

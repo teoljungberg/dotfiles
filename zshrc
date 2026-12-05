@@ -87,7 +87,6 @@ alias ls="ls -F"
 
 alias p="cd_projects"
 
-# Completion for `bin/git-changed-files`
 __git_changed_files() {
   if ! command -v fzf >/dev/null 2>&1; then
     echo >&2 "fzf(1) is not installed."
@@ -111,8 +110,6 @@ _git_changed_files() {
 }
 zle -N _git_changed_files
 
-# Inside tmux(1) - run builtin clear and clear tmux history.
-# Outside tmux(1) - run builtin clear.
 clear() {
   if [ -n "$TMUX" ]; then
     command clear && tmux clear-history
@@ -129,8 +126,6 @@ cd_projects() {
   fi
 }
 
-# No arguments: `git status`
-# With arguments: acts like `git`
 git() {
   if [ $# -gt 0 ]; then
     command git "$@"
@@ -155,7 +150,6 @@ _run_and_rename_tmux_window() {
   fi
 }
 
-# Define only commands that exist on PATH.
 if command -v claude > /dev/null 2>&1; then
   # NO_COLOR strips every style from claude(1), selection highlights included.
   # A function-local NO_COLOR shadows the global one and is restored on return.
@@ -254,24 +248,22 @@ set_prompt() {
   # OSC-133
   local prompt_start=$'\e]133;A\e\\'
   local prompt_end=$'\e]133;B\e\\'
-  # colors
   local reverse_color=$'\e[7m'
   local reset_color=$'\e[0m'
-  # where are we?
   local is_remote=
   [ -n "$SSH_TTY$REX_BLOCK" ] && is_remote=1
 
-  PS1="%{${prompt_start}%}"            # Start with the prompt start sequence (OSC-133)
-  PS1+="%{${reverse_color}%}"          # Set reverse color
-  PS1+=$(prompt_directory)             # Add the current directory
-  PS1+=" "                             # Add a space
-  [ -n "$is_remote" ] && PS1+="%n@%m " # Add user@host, when remote
-  PS1+=$(git_branch)                   # Add the git(1) branch
-  PS1+="%(1j.%j .)"                    # Add job count, if any
-  PS1+="%#"                            # Add the prompt character
-  PS1+="%{${reset_color}%}"            # Reset color
-  PS1+=" "                             # Add a space
-  PS1+="%{${prompt_end}%}"             # End with the prompt end sequence (OSC-133)
+  PS1="%{${prompt_start}%}"
+  PS1+="%{${reverse_color}%}"
+  PS1+=$(prompt_directory)
+  PS1+=" "
+  [ -n "$is_remote" ] && PS1+="%n@%m "
+  PS1+=$(git_branch)
+  PS1+="%(1j.%j .)"
+  PS1+="%#"
+  PS1+="%{${reset_color}%}"
+  PS1+=" "
+  PS1+="%{${prompt_end}%}"
 }
 
 bell() {
@@ -300,11 +292,11 @@ set_title() {
 }
 
 mark_prompt() {
-  print -n '\e]133;C\e\\' # Start the command output (OSC-133)
+  print -n '\e]133;C\e\\'
 }
 
 mark_command_end() {
-  printf '\e]133;D;%s\e\\' "$1" # End the command with its exit status (OSC-133)
+  printf '\e]133;D;%s\e\\' "$1"
 }
 
 preexec() {

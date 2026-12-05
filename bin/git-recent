@@ -1,7 +1,4 @@
 #!/bin/sh
-#
-# `git-recent` logs local and unpushed commits if there are any. If not, it logs
-# the local tree against `origin/{master,main}`.
 
 set -e
 [ -n "$DEBUG" ] && set -ex

@@ -1,6 +1,4 @@
 #!/bin/sh
-#
-# Remove all branches that have had their remote branch removed.
 
 set -e
 [ -n "$DEBUG" ] && set -ex
