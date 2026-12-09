@@ -501,7 +501,7 @@ augroup t_resize
   autocmd VimResized * if &equalalways | wincmd = | endif
 augroup END
 
-" :cd, :lcd, and :tcd with tab-completion that supports the &cdpath.
+" :cd, :lcd, :tcd, and :bcd with tab-completion that supports the &cdpath.
 "
 " Inspired by Tim Pope's scriptease.vim[1] and its' scriptease#complete
 "
@@ -530,6 +530,9 @@ endfunction
 command! -bar -nargs=1 -complete=customlist,s:cd_complete Cd cd <args>
 command! -bar -nargs=1 -complete=customlist,s:cd_complete Lcd lcd <args>
 command! -bar -nargs=1 -complete=customlist,s:cd_complete Tcd tcd <args>
+if exists(':bcd') == 2
+  command! -bar -nargs=1 -complete=customlist,s:cd_complete Bcd bcd <args>
+endif
 
 function! TKnfmt(...) abort
   return { 'command': 'knfmt -s' }
