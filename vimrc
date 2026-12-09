@@ -187,6 +187,12 @@ function! s:todo_with_range() range
   call s:append_to_todo(s:file_with_lines([a:firstline, a:lastline]))
 endfunction
 
+function! s:clear_multicursors()
+  if exists('v:cascading')
+    call nvim_buf_clear_namespace(0, nvim_create_namespace('nvim.multicursor'), 0, -1)
+  endif
+endfunction
+
 cnoremap <C-N> <Down>
 cnoremap <C-P> <Up>
 cnoremap <C-R><C-L> <C-R>=substitute(getline('.'), '^\s*', '', '')<CR>
@@ -200,7 +206,8 @@ nnoremap <Leader>d :bdelete<CR>
 nnoremap <C-J> <C-w>w
 nnoremap <C-K> <C-w>W
 nnoremap <silent> <C-L>
-      \ :<C-U>nohlsearch <C-R>=has('diff') ? "\<Bar>diffupdate" : ''<CR><CR><C-L>
+      \ :<C-U>call <SID>clear_multicursors()
+      \ <Bar>nohlsearch <C-R>=has('diff') ? "\<Bar>diffupdate" : ''<CR><CR><C-L>
 nnoremap <silent> <C-W>z
       \ :<C-U>wincmd z
       \ <Bar>cclose
@@ -208,7 +215,9 @@ nnoremap <silent> <C-W>z
       \ <Bar>pclose
       \ <Bar>helpclose
       \ <CR>
-nnoremap Q @q
+if len(maparg('Q', 'n')) == 0
+  nnoremap Q @q
+endif
 nnoremap Y y$
 nnoremap gV V`]
 vnoremap D y'>p
