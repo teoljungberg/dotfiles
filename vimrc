@@ -246,8 +246,10 @@ nnoremap <silent> <C-W>.
       \   execute 'Glcd'<Bar>
       \ elseif v:count == 0 && exists(':Plcd')<Bar>
       \   execute 'Plcd'<Bar>
+      \ elseif exists(':bcd')<Bar>
+      \   execute 'bcd %:h'<Bar>
       \ else<Bar>
-      \   lcd %:h<Bar>
+      \   execute 'lcd %:h'<Bar>
       \ endif<Bar>
       \ <CR>
 nmap cd <C-W>.
