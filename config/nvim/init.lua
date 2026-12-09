@@ -177,8 +177,7 @@ vim.api.nvim_create_autocmd("LspAttach", {
     end
 
     if supports("textDocument/completion") then
-      vim.bo[bufnr].omnifunc = "v:lua.vim.lsp.omnifunc"
-      vim.bo[bufnr].completefunc = "v:lua.vim.lsp.omnifunc"
+      vim.bo[bufnr].completefunc = vim.lsp.omnifunc
     end
 
     if supports("textDocument/definition") then
