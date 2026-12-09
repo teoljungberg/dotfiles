@@ -773,9 +773,22 @@ if has('nvim')
     endif
   endfunction
 
+  " Unimpaired maps [C and ]C, shadowing the 0.13 multicursor motions.
+  function! s:restore_multicursor_motions()
+    if exists('v:cascading')
+      silent! nunmap [C
+      silent! nunmap ]C
+    endif
+  endfunction
+
   augroup t_restore_surround_ctrl_s
     autocmd!
     autocmd VimEnter * call s:restore_surround_ctrl_s()
+  augroup END
+
+  augroup t_restore_multicursor_motions
+    autocmd!
+    autocmd VimEnter * call s:restore_multicursor_motions()
   augroup END
 endif
 
