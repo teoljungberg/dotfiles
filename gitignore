@@ -21,5 +21,6 @@ Session.vim
 /AGENTS.local.md
 /CLAUDE.local.md
 /PLAN*.md
+/handoff*.md
 
 /tmp
